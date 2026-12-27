@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Ôn Tập Lịch Sử & Địa Lí 4 — Cuối Kì 1</title>
+<style>
+  :root {
+    --bg: #FFF9F0;
+    --card: #FFFFFF;
+    --ink: #2C2420;
+    --muted: #6E5F55;
+    --primary: #E85D3F;
+    --primary-dark: #C84428;
+    --gold: #F5A623;
+    --gold-soft: #FFF3D6;
+    --teal: #1FA398;
+    --teal-soft: #E3F7F5;
+    --blue: #3B82F6;
+    --blue-soft: #EBF3FF;
+    --purple: #8B5CF6;
+    --purple-soft: #F3EEFF;
+    --green: #22A06B;
+    --green-soft: #E3FCEF;
+    --red: #DE350B;
+    --red-soft: #FFEBE6;
+    --border: #EFE2D2;
+    --shadow: 0 8px 24px rgba(120, 75, 35, 0.08);
+    --radius: 22px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Nunito", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding-bottom: 48px;
+  }
+
+  /* Header */
+  .hero {
+    background: linear-gradient(135deg, #FF7A59 0%, #F5A623 100%);
+    color: #fff;
+    padding: 20px 20px 26px;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    box-shadow: 0 10px 30px rgba(232, 93, 63, 0.22);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -30px; top: -30px;
+    width: 170px; height: 170px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(22px, 3.6vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero p {
+    margin: 4px 0 0;
+    font-size: 15px;
+    opacity: 0.95;
+  }
+  .stats-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.22);
+    backdrop-filter: blur(8px);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .sound-btn {
+    background: rgba(255,255,255,0.28);
+    border: none;
+    color: #fff;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Nav Tabs */
+  .nav-wrap {
+    max-width: 960px;
+    margin: -18px auto 18px;
+    padding: 0 14px;
+    position: relative;
+    z-index: 10;
+  }
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    background: var(--card);
+    padding: 8px;
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--border);
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 12px 8px;
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s ease;
+  }
+  .tab-btn .ico { font-size: 22px; line-height: 1; }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(232, 93, 63, 0.28);
+    transform: translateY(-1px);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  .section { display: none; animation: fadeIn 0.25s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* Filter Pills */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    align-items: center;
+  }
+  .chip {
+    border: 2px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chip.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+
+  /* Memory Rhyme Box */
+  .rhyme-banner {
+    background: linear-gradient(135deg, #FFF3D6 0%, #FFE6C7 100%);
+    border: 2px solid #F6C87A;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+  .rhyme-banner h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    color: #A65200;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .rhyme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+  }
+  .rhyme-item {
+    background: rgba(255,255,255,0.82);
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 14px;
+    border-left: 4px solid var(--primary);
+  }
+  .rhyme-item strong { color: var(--primary-dark); }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 26px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 10px;
+    bottom: 10px;
+    width: 5px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #F5A623, #E85D3F, #1FA398, #3B82F6);
+  }
+  .tl-card {
+    position: relative;
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .tl-card:active { transform: scale(0.99); }
+  .tl-card.exam { border-color: #F6B98E; }
+  .tl-dot {
+    position: absolute;
+    left: -25px;
+    top: 22px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    border: 5px solid var(--primary);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  .tl-card.sgk .tl-dot { border-color: var(--teal); }
+  .tl-top {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .tl-art {
+    width: 78px;
+    height: 78px;
+    flex-shrink: 0;
+    border-radius: 18px;
+    background: var(--gold-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .tl-art svg { width: 72px; height: 72px; }
+  .tl-meta { flex: 1; min-width: 0; }
+  .tl-year-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .year-badge {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 16px;
+    padding: 3px 12px;
+    border-radius: 999px;
+  }
+  .tl-card.sgk .year-badge { background: var(--teal); }
+  .tag-exam {
+    background: #FFF0E6;
+    color: #C84428;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .tag-sgk {
+    background: var(--teal-soft);
+    color: #0E6B63;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .tl-title {
+    margin: 2px 0 4px;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .tl-short {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  .tl-tip {
+    margin-top: 12px;
+    background: #FFF7E6;
+    border-radius: 14px;
+    padding: 10px 13px;
+    font-size: 14.5px;
+    color: #7A3E00;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .tl-extra {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1.5px dashed var(--border);
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  .tl-card.open .tl-extra { display: block; }
+  .tap-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    text-align: right;
+  }
+
+  /* Topic Cards (Tab 2) */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .topic-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 2px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .topic-head {
+    padding: 16px 18px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .topic-head h3 { margin: 0; font-size: 18px; font-weight: 800; }
+  .topic-head small { opacity: 0.92; font-size: 13px; display: block; }
+  .topic-body { padding: 16px 18px; }
+  .fact-list { list-style: none; padding: 0; margin: 0; }
+  .fact-list li {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 15px;
+  }
+  .fact-list li:last-child { border-bottom: none; }
+  .hl {
+    background: #FFF0B3;
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-weight: 800;
+    color: #5C3300;
+  }
+  .compass-box {
+    margin-top: 12px;
+    background: #F8F4FF;
+    border-radius: 16px;
+    padding: 12px;
+    text-align: center;
+    border: 1.5px solid #DFD3FA;
+  }
+
+  /* Flashcards (Tab 3) */
+  .fc-wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .fc-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .bar-track {
+    height: 12px;
+    background: #EFE2D2;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--green));
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .fc-stage {
+    perspective: 1200px;
+    min-height: 310px;
+    margin-bottom: 18px;
+    cursor: pointer;
+  }
+  .fc-card {
+    position: relative;
+    width: 100%;
+    min-height: 310px;
+    transition: transform 0.55s cubic-bezier(.2,.8,.2,1);
+    transform-style: preserve-3d;
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--card);
+    border: 3px solid var(--border);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .fc-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(180deg, #FFFDF9 0%, #FFF4E0 100%);
+    border-color: var(--gold);
+  }
+  .fc-label {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  .fc-back .fc-label { background: var(--gold-soft); color: #B36200; }
+  .fc-q { font-size: 22px; font-weight: 800; color: var(--ink); }
+  .fc-a { font-size: 26px; font-weight: 900; color: var(--primary); }
+  .fc-tip {
+    font-size: 15px;
+    color: #5E4528;
+    background: rgba(255,255,255,0.85);
+    padding: 10px 14px;
+    border-radius: 14px;
+    width: 100%;
+  }
+  .fc-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .btn {
+    border: none;
+    border-radius: 18px;
+    padding: 14px 18px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 16px rgba(232,93,63,0.28); }
+  .btn-green { background: var(--green); color: #fff; box-shadow: 0 6px 16px rgba(34,160,107,0.26); }
+  .btn-amber { background: #FFF0D1; color: #9E5200; border: 2px solid #F6C87A; }
+  .btn-ghost { background: var(--card); color: var(--ink); border: 2px solid var(--border); }
+
+  /* Quiz (Tab 4) */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .mode-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: all 0.15s;
+  }
+  .mode-card:hover, .mode-card:active {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+  .mode-card .m-ico { font-size: 34px; margin-bottom: 8px; display: block; }
+  .mode-card h3 { margin: 0 0 4px; font-size: 18px; }
+  .mode-card p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  .quiz-box {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 26px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .q-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .q-badge {
+    background: var(--purple-soft);
+    color: var(--purple);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+  }
+  .q-text {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 10px 0 6px;
+    color: var(--ink);
+  }
+  .q-hint-multi {
+    display: inline-block;
+    background: #FFF3D6;
+    color: #9E5200;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .opt-btn {
+    text-align: left;
+    background: #FFFBF6;
+    border: 2.5px solid var(--border);
+    border-radius: 18px;
+    padding: 14px 16px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: all 0.15s;
+  }
+  .opt-btn .opt-k {
+    width: 28px; height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #EFE2D2;
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .opt-btn.selected {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+  }
+  .opt-btn.selected .opt-k { background: var(--blue); color: #fff; }
+  .opt-btn.correct {
+    border-color: var(--green);
+    background: var(--green-soft);
+  }
+  .opt-btn.correct .opt-k { background: var(--green); color: #fff; }
+  .opt-btn.wrong {
+    border-color: var(--red);
+    background: var(--red-soft);
+  }
+  .opt-btn.wrong .opt-k { background: var(--red); color: #fff; }
+
+  .explain-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    font-size: 15px;
+    display: none;
+  }
+  .explain-box.show { display: block; }
+  .explain-box.ok { background: var(--green-soft); border: 2px solid #79E2A8; color: #0B4F32; }
+  .explain-box.no { background: var(--red-soft); border: 2px solid #FF9C85; color: #7A1C00; }
+
+  .q-footer {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .result-card {
+    text-align: center;
+    padding: 28px 20px;
+  }
+  .result-score {
+    font-size: 54px;
+    font-weight: 900;
+    color: var(--primary);
+    margin: 8px 0;
+  }
+
+  /* Confetti canvas */
+  #confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  @media (max-width: 600px) {
+    .tab-btn { font-size: 13px; padding: 10px 4px; }
+    .tl-top { align-items: flex-start; }
+    .tl-art { width: 64px; height: 64px; }
+    .tl-art svg { width: 58px; height: 58px; }
+    .q-text { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>🗺️ Lịch Sử &amp; Địa Lí 4 — Cuối Kì 1</h1>
+      <p>Học nhanh mốc thời gian • Nhớ bằng mẹo vui • Làm trắc nghiệm trúng 10 điểm!</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="stats-pill">⭐ <span id="starCount">0</span> sao</div>
+      <button class="sound-btn" id="soundToggle" title="Bật/tắt âm thanh">🔊</button>
+    </div>
+  </div>
+</header>
+
+<div class="nav-wrap">
+  <nav class="nav-tabs" role="tablist">
+    <button class="tab-btn active" data-tab="timeline"><span class="ico">⏳</span><span>Mốc Thời Gian</span></button>
+    <button class="tab-btn" data-tab="topics"><span class="ico">🗺️</span><span>4 Chủ Đề</span></button>
+    <button class="tab-btn" data-tab="flash"><span class="ico">🃏</span><span>Lật Thẻ Nhớ</span></button>
+    <button class="tab-btn" data-tab="quiz"><span class="ico">🎮</span><span>Trắc Nghiệm</span></button>
+  </nav>
+</div>
+
+<main class="container">
+  <!-- TAB 1: TIMELINE -->
+  <section id="tab-timeline" class="section active">
+    <div class="rhyme-banner">
+      <h3>💡 Câu vè siêu dễ nhớ 5 mốc trọng tâm cuối kì 1</h3>
+      <div class="rhyme-grid">
+        <div class="rhyme-item">🐉 <strong>1010 (Mười – Mười):</strong> Vua Lý Thái Tổ dời đô về Đại La → <strong>Thăng Long</strong> (Rồng bay lên).</div>
+        <div class="rhyme-item">🇻🇳 <strong>2/9/1945:</strong> Ngày Quốc khánh – Bác Hồ đọc <strong>Tuyên ngôn Độc lập</strong> tại Ba Đình.</div>
+        <div class="rhyme-item">✈️ <strong>12/1972:</strong> 12 ngày đêm <strong>Điện Biên Phủ trên không</strong> → Mỹ kí <strong>Hiệp định Pa-ri</strong>.</div>
+        <div class="rhyme-item">🕊️ <strong>1999 (Ba số 9):</strong> UNESCO tặng Hà Nội danh hiệu <strong>Thành phố vì hòa bình</strong>.</div>
+        <div class="rhyme-item">🏙️ <strong>Tháng 7/2025:</strong> <strong>Bình Dương &amp; Bà Rịa – Vũng Tàu</strong> về chung nhà <strong>TP.HCM</strong> (>14 triệu dân).</div>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <button class="chip active" data-filter="all">Tất cả (12 mốc)</button>
+      <button class="chip" data-filter="exam">⭐ Trọng tâm đề ôn (5 mốc)</button>
+      <button class="chip" data-filter="sgk">📚 Mở rộng SGK Lịch sử 4</button>
+    </div>
+
+    <div id="timelineList" class="timeline"></div>
+  </section>
+
+  <!-- TAB 2: 4 TOPICS -->
+  <section id="tab-topics" class="section">
+    <div class="topics-grid">
+      <!-- Topic 1 -->
+      <article class="topic-card">
+        <div class="topic-head" style="background:linear-gradient(135deg,#FF7A59,#E85D3F)">
+          <div style="font-size:34px">🏙️</div>
+          <div>
+            <h3>1. TP. Hồ Chí Minh (Địa phương em)</h3>
+            <small>Cập nhật sau sáp nhập tháng 7/2025</small>
+          </div>
+        </div>
+        <div class="topic-body">
+          <ul class="fact-list">
+            <li>📅 <strong>Thời gian sáp nhập:</strong> <span class="hl">Tháng 7 năm 2025</span> (hợp nhất TP.HCM + Bình Dương + Bà Rịa – Vũng Tàu).</li>
+            <li>👨‍👩‍👧‍👦 <strong>Dân số giữa năm 2025:</strong> <span class="hl">Hơn 14 triệu người</span>.</li>
+            <li>🧭 <strong>Tiếp giáp:</strong> <span class="hl">Đồng Nai, Đồng Tháp, Lâm Đồng, Tây Ninh và Biển Đông</span>.<br><em>Mẹo nhớ: "2 Đồng (Nai – Tháp), 1 Lâm, 1 Tây + Biển Đông".</em></li>
+            <li>⛰️ <strong>Địa hình cơ bản:</strong> <span class="hl">Đồi núi, đồng bằng và bờ biển</span>.</li>
+            <li>🌊 <strong>Sông lớn chảy qua:</strong> sông Sài Gòn, sông Đồng Nai, sông Thị Vải. <br>❌ <em>KHÔNG có sông Cửu Long!</em></li>
+            <li>☀️🌧️ <strong>Khí hậu:</strong> 2 mùa rõ rệt (<span class="hl">mùa khô</span> và <span class="hl">mùa mưa</span>).</li>
+            <li>🛢️ <strong>Khoáng sản &amp; Công nghiệp:</strong> <span class="hl">Dầu mỏ và khí tự nhiên</span> ở thềm lục địa; khai thác dầu khí là ngành công nghiệp mũi nhọn.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Topic 2 -->
+      <article class="topic-card">
+        <div class="topic-head" style="background:linear-gradient(135deg,#1FA398,#0E7C73)">
+          <div style="font-size:34px">🏔️</div>
+          <div>
+            <h3>2. Trung du &amp; Miền núi phía Bắc</h3>
+            <small>Nóc nhà Đông Dương • Mùa đông lạnh nhất</small>
+          </div>
+        </div>
+        <div class="topic-body">
+          <ul class="fact-list">
+            <li>🧭 <strong>Vị trí:</strong> Nằm ở <span class="hl">phía Bắc</span> nước ta; giáp <span class="hl">Trung Quốc và Lào</span>; là vùng duy nhất <span class="hl">không giáp biển</span>.</li>
+            <li>⛰️ <strong>Địa hình:</strong> Chủ yếu là <span class="hl">đồi núi</span>.</li>
+            <li>🗻 <strong>Dãy núi cao &amp; đồ sộ nhất:</strong> <span class="hl">Dãy Hoàng Liên Sơn</span>.</li>
+            <li>🚩 <strong>Đỉnh núi cao nhất nước ta:</strong> <span class="hl">Phan-xi-păng</span> cao <span class="hl">3147 m</span>.<br><em>Mẹo nhớ: "3-1-4-7 — Ba Một Bốn Bảy, leo mây chạm trời!"</em></li>
+            <li>❄️ <strong>Khí hậu:</strong> Nhiệt đới ẩm gió mùa, <span class="hl">mùa đông lạnh nhất cả nước</span>, chịu ảnh hưởng sâu sắc bởi <span class="hl">độ cao địa hình</span>.</li>
+            <li>💧 <strong>Sông lớn:</strong> <span class="hl">sông Hồng, sông Lô, sông Đà, sông Mã, sông Chảy</span> (thuận lợi phát triển <span class="hl">thủy điện</span>). ❌ <em>KHÔNG có sông Đồng Nai!</em></li>
+            <li>💎 <strong>Khoáng sản:</strong> Giàu tài nguyên khoáng sản <span class="hl">bậc nhất cả nước</span>.</li>
+            <li>⛈️ <strong>Thiên tai thường gặp:</strong> <span class="hl">Lũ quét, sạt lở đất, sương muối, rét đậm, rét hại</span>.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Topic 3 -->
+      <article class="topic-card">
+        <div class="topic-head" style="background:linear-gradient(135deg,#F5A623,#D9820B)">
+          <div style="font-size:34px">🌾</div>
+          <div>
+            <h3>3. Vùng Đồng bằng Bắc Bộ</h3>
+            <small>Đông dân nhất • Vựa lúa lớn thứ hai</small>
+          </div>
+        </div>
+        <div class="topic-body">
+          <ul class="fact-list">
+            <li>👥 <strong>Dân cư:</strong> Chủ yếu là dân tộc <span class="hl">Kinh</span>; tập trung <span class="hl">đông đúc nhất nước ta</span>.</li>
+            <li>🍚 <strong>Trồng lúa:</strong> Vùng trồng lúa lớn <span class="hl">thứ hai</span> cả nước (chỉ sau Đồng bằng Nam Bộ). Ngoài lúa còn trồng <span class="hl">rau màu và cây ăn quả</span>.</li>
+            <li>🧱 <strong>Vai trò hệ thống đê:</strong> <span class="hl">Ngăn lũ và giúp trồng lúa nhiều vụ trong năm</span>.</li>
+            <li>🌱 <strong>4 bước trồng lúa nước (đúng thứ tự):</strong><br><span class="hl">1. Làm đất</span> → <span class="hl">2. Cấy lúa</span> → <span class="hl">3. Chăm sóc</span> → <span class="hl">4. Thu hoạch lúa</span>.<br><em>Mẹo: "Đất – Cấy – Chăm – Thu"!</em></li>
+            <li>✨ <strong>Điều kiện thuận lợi:</strong> Đất đai màu mỡ, nguồn nước dồi dào, người dân <span class="hl">giàu kinh nghiệm sản xuất</span>.</li>
+            <li>🏺 <strong>Nghề thủ công truyền thống:</strong> làm gốm, đúc đồng, thêu ren, chạm bạc, làm nón, làm hương...</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Topic 4 -->
+      <article class="topic-card">
+        <div class="topic-head" style="background:linear-gradient(135deg,#8B5CF6,#6D28D9)">
+          <div style="font-size:34px">🐉</div>
+          <div>
+            <h3>4. Thăng Long – Hà Nội</h3>
+            <small>Ngàn năm văn hiến • Trái tim cả nước</small>
+          </div>
+        </div>
+        <div class="topic-body">
+          <ul class="fact-list">
+            <li>📍 <strong>Vị trí:</strong> Nằm ở vùng <span class="hl">Đồng bằng Bắc Bộ</span>.</li>
+            <li>👑 <strong>Năm 1010:</strong> Vua <span class="hl">Lý Thái Tổ</span> dời đô về <span class="hl">Đại La (Hà Nội)</span>, đổi tên thành <span class="hl">Thăng Long</span> (nghĩa là <span class="hl">Rồng bay lên</span>).</li>
+            <li>📜 <strong>Chiếu dời đô:</strong> Vùng đất <span class="hl">rộng, bằng phẳng, không ngập lụt</span>, muôn vật phong phú tốt tươi.</li>
+            <li>🏷️ <strong>4 tên gọi trước đây của Hà Nội:</strong> <span class="hl">Thăng Long, Đông Đô, Đông Quan, Đông Kinh</span>.<br><em>Mẹo nhớ: "1 Long + 3 Đông (Đô – Quan – Kinh)".</em></li>
+            <li>🐢 <strong>Hồ Hoàn Kiếm:</strong> Trước đây gọi là <span class="hl">Hồ Tả Vọng</span>.</li>
+            <li>🏛️ <strong>Thăng Long Tứ Trấn (4 ngôi đền):</strong></li>
+          </ul>
+          <div class="compass-box">
+            <svg viewBox="0 0 320 190" style="width:100%;max-width:300px;height:auto;">
+              <circle cx="160" cy="95" r="56" fill="#fff" stroke="#8B5CF6" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <circle cx="160" cy="95" r="24" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2"/>
+              <text x="160" y="92" text-anchor="middle" font-size="10" font-weight="800" fill="#5B21B6">THĂNG</text>
+              <text x="160" y="105" text-anchor="middle" font-size="10" font-weight="800" fill="#5B21B6">LONG</text>
+              <!-- Bac -->
+              <rect x="102" y="6" width="116" height="28" rx="14" fill="#3B82F6"/>
+              <text x="160" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">BẮC: Quán Thánh</text>
+              <!-- Nam -->
+              <rect x="106" y="156" width="108" height="28" rx="14" fill="#E85D3F"/>
+              <text x="160" y="174" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">NAM: Kim Liên</text>
+              <!-- Tay -->
+              <rect x="4" y="81" width="96" height="28" rx="14" fill="#F5A623"/>
+              <text x="52" y="99" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">TÂY: Voi Phục</text>
+              <!-- Dong -->
+              <rect x="218" y="81" width="98" height="28" rx="14" fill="#1FA398"/>
+              <text x="267" y="99" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">ĐÔNG: Bạch Mã</text>
+            </svg>
+            <div style="font-size:13px;color:#5B21B6;font-weight:700;margin-top:4px;">Mẹo: "Ngựa Trắng (Bạch Mã) – Voi Phục – Sen Vàng (Kim Liên) – Quán Thánh"</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TAB 3: FLASHCARDS -->
+  <section id="tab-flash" class="section">
+    <div class="fc-wrap">
+      <div class="fc-progress">
+        <span id="fcCounter">Thẻ 1 / 16</span>
+        <span id="fcMastered">Đã thuộc: 0 ⭐</span>
+      </div>
+      <div class="bar-track"><div id="fcBar" class="bar-fill" style="width:0%"></div></div>
+
+      <div class="fc-stage" id="fcStage">
+        <div class="fc-card" id="fcCard">
+          <div class="fc-face fc-front">
+            <span class="fc-label" id="fcTag">Mốc thời gian</span>
+            <div id="fcIcon" style="font-size:48px;line-height:1;">🐉</div>
+            <div class="fc-q" id="fcQuestion">...</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:6px;">👆 Chạm vào thẻ để lật xem đáp án</div>
+          </div>
+          <div class="fc-face fc-back">
+            <span class="fc-label">Đáp án</span>
+            <div class="fc-a" id="fcAnswer">...</div>
+            <div class="fc-tip" id="fcTip">...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-actions">
+        <button class="btn btn-amber" id="fcAgain">🔁 Hỏi lại sau</button>
+        <button class="btn btn-green" id="fcGotIt">✅ Đã thuộc (+1 ⭐)</button>
+      </div>
+      <div style="margin-top:14px;">
+        <button class="btn btn-ghost" id="fcReset" style="font-size:14px;padding:10px 16px;">🔄 Học lại tất cả thẻ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: QUIZ -->
+  <section id="tab-quiz" class="section">
+    <div id="quizMenu">
+      <h2 style="margin:0 0 12px;font-size:21px;">🎯 Chọn chế độ luyện tập</h2>
+      <div class="mode-grid">
+        <button class="mode-card" onclick="startQuiz('dates')">
+          <span class="m-ico">⏳</span>
+          <h3>Chuyên trị Mốc Thời Gian</h3>
+          <p>12 câu hỏi chuyên sâu về năm lịch sử, sự kiện và con số hay quên.</p>
+        </button>
+        <button class="mode-card" onclick="startQuiz('form')">
+          <span class="m-ico">📝</span>
+          <h3>Thi Thử Đủ 34 Câu Đề Ôn</h3>
+          <p>Trọn bộ 34 câu trong bài ôn cuối kì 1 của bé (gồm cả câu chọn nhiều ý đúng).</p>
+        </button>
+        <button class="mode-card" onclick="startQuiz('quick')">
+          <span class="m-ico">⚡</span>
+          <h3>Thử Thách Nhanh 10 Câu</h3>
+          <p>Trộn ngẫu nhiên 10 câu để ôn 5 phút mỗi tối, săn sao vàng!</p>
+        </button>
+      </div>
+    </div>
+
+    <div id="quizPlay" style="display:none;">
+      <div class="quiz-box">
+        <div class="q-top">
+          <button class="btn btn-ghost" onclick="backToQuizMenu()" style="padding:6px 12px;font-size:13px;border-radius:12px;">← Đổi chế độ</button>
+          <span id="qStep">Câu 1 / 10</span>
+          <span class="q-badge" id="qScore">Đúng: 0</span>
+        </div>
+        <div class="bar-track" style="margin-bottom:14px;"><div id="qBar" class="bar-fill" style="width:0%"></div></div>
+        <div class="q-text" id="qText"></div>
+        <div id="qMultiHint" class="q-hint-multi" style="display:none;">☑️ Câu chọn NHIỀU ý đúng — hãy tick hết các ý đúng rồi bấm Kiểm tra!</div>
+        <div class="opt-list" id="optList"></div>
+        <div class="explain-box" id="explainBox"></div>
+        <div class="q-footer">
+          <div id="qCheckWrap"></div>
+          <button class="btn btn-primary" id="qNextBtn" style="display:none;" onclick="nextQuestion()">Câu tiếp theo →</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="quizResult" style="display:none;">
+      <div class="quiz-box result-card">
+        <div style="font-size:64px" id="resEmoji">🏆</div>
+        <h2 style="margin:6px 0 0;" id="resTitle">Xuất sắc quá bé ơi!</h2>
+        <div class="result-score" id="resScore">10 / 10</div>
+        <p id="resSub" style="color:var(--muted);font-size:16px;margin-bottom:20px;"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+          <button class="btn btn-primary" id="resRetryWrong" style="display:none;">🔁 Ôn lại câu vừa sai</button>
+          <button class="btn btn-green" onclick="backToQuizMenu()">🎯 Chọn chế độ khác</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ========== AUDIO & STARS ==========
+let soundOn = true;
+let stars = parseInt(localStorage.getItem('lsdl4_stars') || '0', 10);
+document.getElementById('starCount').textContent = stars;
+
+function addStars(n) {
+  stars += n;
+  localStorage.setItem('lsdl4_stars', stars);
+  document.getElementById('starCount').textContent = stars;
+}
+
+let audioCtx = null;
+function beep(type) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const play = (freq, start, dur, wave='sine', gain=0.12) => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = wave;
+      o.frequency.setValueAtTime(freq, now + start);
+      g.gain.setValueAtTime(gain, now + start);
+      g.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + start); o.stop(now + start + dur);
+    };
+    if (type === 'ok') { play(523.25, 0, 0.14); play(659.25, 0.09, 0.18); play(783.99, 0.18, 0.25); }
+    else if (type === 'no') { play(280, 0, 0.16, 'triangle', 0.1); play(220, 0.12, 0.22, 'triangle', 0.1); }
+    else if (type === 'flip') { play(440, 0, 0.07, 'sine', 0.06); }
+    else if (type === 'win') { [523,659,784,1046].forEach((f,i)=>play(f, i*0.1, 0.28)); }
+  } catch(e){}
+}
+
+document.getElementById('soundToggle').addEventListener('click', (e) => {
+  soundOn = !soundOn;
+  e.target.textContent = soundOn ? '🔊' : '🔇';
+});
+
+// ========== CONFETTI ==========
+function launchConfetti() {
+  const c = document.getElementById('confetti');
+  const ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const colors = ['#E85D3F','#F5A623','#1FA398','#3B82F6','#8B5CF6','#22A06B'];
+  const parts = Array.from({length: 90}, () => ({
+    x: Math.random()*c.width, y: -20 - Math.random()*200,
+    vx: (Math.random()-0.5)*5, vy: 3 + Math.random()*4,
+    s: 6 + Math.random()*6, r: Math.random()*360, vr: (Math.random()-0.5)*10,
+    col: colors[Math.floor(Math.random()*colors.length)]
+  }));
+  let frame = 0;
+  function tick() {
+    ctx.clearRect(0,0,c.width,c.height);
+    parts.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r*Math.PI/180);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.6);
+      ctx.restore();
+    });
+    if (++frame < 120) requestAnimationFrame(tick);
+    else ctx.clearRect(0,0,c.width,c.height);
+  }
+  tick();
+}
+
+// ========== SVG ILLUSTRATIONS ==========
+const ARTS = {
+  drum: `<svg viewBox="0 0 80 80"><rect width="80" height="80" rx="16" fill="#FFF0D1"/><circle cx="40" cy="40" r="28" fill="#D9820B" stroke="#7A3E00" stroke-width="2.5"/><circle cx="40" cy="40" r="19" fill="#F5B841" stroke="#7A3E00" stroke-width="1.5"/><polygon points="40,24 43,34 54,34 45,40 48,50 40,44 32,50 35,40 26,34 37,34" fill="#FFF3D6"/></svg>`,
+  fort: `<svg viewBox="0 0 80 80"><rect width="80" height="80" rx="16" fill="#E3F7F5"/><circle cx="40" cy="40" r="27" fill="none" stroke="#1FA398" stroke-width="4" stroke-dasharray="14 4"/><circle cx="40" cy="40" r="17" fill="none" stroke="#0E7C73" stroke-width="4" stroke-dasharray="10 4"/><circle cx="40" cy="40" r="7" fill="#E85D3F"/><path d="M52 22 L66 14 L62 28 Z" fill="#F5A623"/></svg>`,
+  elephant: `<svg viewBox="0 0 80 80"><rect width="80" height="80" rx="16" fill="#FFE8E0"/><ellipse cx="42" cy="46" rx="22" ry="15" fill="#7D8FA3"/><circle cx="24" cy="40" r="11" fill="#7D8FA3"/><path d="M14 44 Q10 56 17 58" fill="none" stroke="#7D8FA3" stroke-width="5" stroke-linecap="round"/><rect x="26" y="55" width="7" height="12" rx="3" fill="#637589"/><rect x="46" y="55" width="7" height="12" rx="3" fill="#637589"/><path d="M36 22 L54 22 L49 30 L54 36 L36 36 Z" fill="#E85D3F"/><line x1="36" y1="20" x2="36" y2="44" stroke="#7A3E00" stroke-width="2.5"/></svg>`,
+  stakes: `<svg viewBox="0 0 80 80"><rect width="80" height="80" rx="16" fill="#EBF3FF"/><path d="M0 54 Q20 46 40 54 T80 54 L80 80 L0 80 Z" fill="#3B82F6"/><polygon points="20,58 24,30 28,58" fill="#8D5524"/><polygon points="38,60 42,26 46,60" fill="#8D5524"/><polygon points="56,58 60,32 64,58" fill="#8D5524"/><path d="M18 22 L62 22 L54 34 L24 34 Z" fill="#E85D3F"/></svg>`,
+  crown: `<svg viewBox="0 0 80 80"><rect width="80" height="80" rx="16" fill="#FFF3D6"/><polygon points="16,54 22,26 33,40 40,22 47,40 58,26 64,54" fill="#F5A623" stroke="#B36200" stroke-width="2.5" stroke-linejoin="round"/><rect x="16" y="54" width="48" height="8" rx="4" fill="#E85D3F"/><circle cx="40" cy="22" r="4" fill="#E85D3F"/></svg>`,
+  dragon: `<svg viewBox="0 0 80 80"><rect width="80" height="80" rx="16" fill="#FFF0D1"/><path d="M14 58 Q26 24 44 38 T64 20" fill="none" stroke="#E85D3F" stroke-width="9" stroke-linecap="round"/><path d="M14 58 Q26 24 44 38 T64 20" fill="none" stroke="#F5A623" stroke-width="4" stroke-linecap="round"/><circle cx="64" cy="20" r="7" fill="#E85D3F"/><circle cx="66" cy="18" r="2" fill="#fff"/><path d="M12 66 Q40 58 68 66" fill="none" stroke="#3B82F6" stroke-width="4" stroke-linecap="round"/></svg>`,
+  temple: `<svg viewBox="0 0 80 80"><rect width="80" height="80" rx="16" fill="#FFE8E0"/><polygon points="14,34 40,18 66,34" fill="#C84428"/><rect x="20" y="34" width="40" height="24" fill="#E85D3F"/><circle cx="40" cy="46" r="8" fill="#FFF3D6" stroke="#F5A623" stroke-width="2"/><rect x="12" y="58" width="56" height="8" rx="3" fill="#8D5524"/></svg>`,
+  flag: `<svg viewBox="0 0 80 80"><rect width="80" height="80" rx="16" fill="#FFEBE6"/><rect x="14" y="18" width="52" height="36" rx="5" fill="#DA251D"/><polygon points="40,25 43,33 52,33 45,38 47,47 40,42 33,47 35,38 28,33 37,33" fill="#FFDE00"/><rect x="12" y="16" width="4" height="52" rx="2" fill="#7A3E00"/></svg>`,
+  victory: `<svg viewBox="0 0 80 80"><rect width="80" height="80" rx="16" fill="#E3FCEF"/><path d="M8 62 L30 34 L48 52 L60 38 L74 62 Z" fill="#22A06B"/><line x1="40" y1="16" x2="40" y2="48" stroke="#7A3E00" stroke-width="3"/><polygon points="40,16 62,23 40,30" fill="#DA251D"/></svg>`,
+  sky: `<svg viewBox="0 0 80 80"><rect width="80" height="80" rx="16" fill="#1E293B"/><circle cx="62" cy="18" r="6" fill="#FDE047"/><path d="M16 40 L48 34 L56 26 L54 38 L66 42 L52 44 L44 54 L42 44 Z" fill="#94A3B8"/><line x1="18" y1="68" x2="38" y2="44" stroke="#F5A623" stroke-width="3" stroke-dasharray="4 3"/><circle cx="38" cy="44" r="5" fill="#EF4444"/></svg>`,
+  dove: `<svg viewBox="0 0 80 80"><rect width="80" height="80" rx="16" fill="#EBF3FF"/><circle cx="40" cy="44" r="22" fill="#93C5FD"/><path d="M22 44 Q32 22 50 32 Q46 42 58 46 Q42 56 26 50 Z" fill="#fff"/><circle cx="47" cy="36" r="2" fill="#1E293B"/><path d="M52 38 L60 35" stroke="#22A06B" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  city: `<svg viewBox="0 0 80 80"><rect width="80" height="80" rx="16" fill="#FFF3D6"/><rect x="12" y="34" width="16" height="32" rx="3" fill="#E85D3F"/><rect x="31" y="20" width="18" height="46" rx="3" fill="#3B82F6"/><rect x="52" y="38" width="16" height="28" rx="3" fill="#1FA398"/><path d="M8 66 Q40 58 72 66 L72 74 L8 74 Z" fill="#38BDF8"/><circle cx="60" cy="20" r="7" fill="#F5A623"/></svg>`
+};
+
+// ========== TIMELINE DATA ==========
+const MILESTONES = [
+  {
+    year: "Khoảng 700 TCN", cat: "sgk", art: "drum",
+    title: "Nước Văn Lang ra đời",
+    short: "Nhà nước đầu tiên của người Việt do các Vua Hùng cai trị, đóng đô ở Phong Châu (Phú Thọ).",
+    tip: "Mẹo nhớ: Số 700 TCN + Trống đồng Đông Sơn + Giỗ Tổ Hùng Vương mùng 10/3 âm lịch!",
+    extra: "Gắn với vùng Trung du và miền núi phía Bắc (Khu di tích Đền Hùng, Phú Thọ)."
+  },
+  {
+    year: "Cuối TK III TCN", cat: "sgk", art: "fort",
+    title: "Nước Âu Lạc ra đời",
+    short: "Thục Phán (An Dương Vương) lập nước Âu Lạc, xây thành Cổ Loa hình xoáy ốc.",
+    tip: "Mẹo nhớ: Văn Lang → Âu Lạc (nhớ truyền thuyết Nỏ thần và Thành Cổ Loa ở Hà Nội).",
+    extra: "Năm 179 TCN, Triệu Đà xâm chiếm Âu Lạc, mở đầu hơn 1000 năm Bắc thuộc."
+  },
+  {
+    year: "Năm 40", cat: "sgk", art: "elephant",
+    title: "Khởi nghĩa Hai Bà Trưng",
+    short: "Trưng Trắc và Trưng Nhị cưỡi voi phất cờ khởi nghĩa, đánh đuổi quân Đông Hán.",
+    tip: "Mẹo nhớ: Số rất ngắn — chỉ có số 40! Hai Bà Trưng đóng đô ở Mê Linh (Hà Nội).",
+    extra: "Cuộc khởi nghĩa đầu tiên giành lại độc lập trong thời kì Bắc thuộc."
+  },
+  {
+    year: "Năm 938", cat: "sgk", art: "stakes",
+    title: "Chiến thắng Bạch Đằng (Ngô Quyền)",
+    short: "Ngô Quyền đóng cọc gỗ đầu bịt sắt trên sông Bạch Đằng, đánh tan quân Nam Hán.",
+    tip: "Mẹo nhớ: 938 — 'Chín Ba Tám, cọc Bạch Đằng cắm xuống!' Kết thúc hơn 1000 năm Bắc thuộc.",
+    extra: "Mở ra thời kì độc lập lâu dài của dân tộc Việt Nam."
+  },
+  {
+    year: "Năm 968", cat: "sgk", art: "crown",
+    title: "Đinh Bộ Lĩnh thống nhất đất nước",
+    short: "Dẹp loạn 12 sứ quân, lên ngôi Hoàng đế, đặt tên nước là Đại Cồ Việt, đóng đô ở Hoa Lư.",
+    tip: "Mẹo nhớ: Sau 938 đúng 30 năm là 968 (938 + 30 = 968) — Cờ lau tập trận ở Hoa Lư!",
+    extra: "Hoa Lư (Ninh Bình) là kinh đô trước khi vua Lý Thái Tổ dời đô về Thăng Long."
+  },
+  {
+    year: "Năm 1010", cat: "exam", art: "dragon",
+    title: "Vua Lý Thái Tổ dời đô về Thăng Long",
+    short: "Dời đô từ Hoa Lư (Ninh Bình) ra thành Đại La (Hà Nội) và đổi tên thành Thăng Long.",
+    tip: "Mẹo nhớ: 1010 = 'Mười – Mười tròn trĩnh' → Rồng vàng bay lên (Thăng Long = Rồng bay lên)!",
+    extra: "Chiếu dời đô ca ngợi Thăng Long là vùng đất rộng, bằng phẳng, không ngập lụt, muôn vật phong phú tốt tươi."
+  },
+  {
+    year: "1070 & 1076", cat: "sgk", art: "temple",
+    title: "Xây Văn Miếu (1070) & Quốc Tử Giám (1076)",
+    short: "Vua Lý Thánh Tông xây Văn Miếu (1070); năm 1076 mở Quốc Tử Giám — trường đại học đầu tiên của nước ta.",
+    tip: "Mẹo nhớ: 'Bảy mươi xây Miếu, bảy sáu mở Trường' (1070 → 1076, cách nhau đúng 6 năm!).",
+    extra: "Nằm ở Hà Nội, là biểu tượng truyền thống hiếu học ngàn năm của dân tộc."
+  },
+  {
+    year: "Ngày 2/9/1945", cat: "exam", art: "flag",
+    title: "Bác Hồ đọc Tuyên ngôn Độc lập",
+    short: "Tại Quảng trường Ba Đình (Hà Nội), Bác Hồ khai sinh nước Việt Nam Dân chủ Cộng hòa.",
+    tip: "Mẹo nhớ: Ngày Quốc khánh 2/9 ai cũng biết! Năm 1945 (4 – 5 liền nhau) là năm độc lập.",
+    extra: "Từ đây, Hà Nội chính thức trở thành Thủ đô của nước Việt Nam độc lập."
+  },
+  {
+    year: "Năm 1954", cat: "sgk", art: "victory",
+    title: "Chiến thắng Điện Biên Phủ & Giải phóng Thủ đô",
+    short: "7/5/1954 thắng Điện Biên Phủ; 10/10/1954 quân ta tiến về giải phóng Thủ đô Hà Nội.",
+    tip: "Mẹo nhớ: 1945 đảo hai số cuối thành 1954! (1945 độc lập → 9 năm sau 1954 thắng Pháp).",
+    extra: "Ngày 10/10 hằng năm là Ngày Giải phóng Thủ đô Hà Nội."
+  },
+  {
+    year: "Tháng 12/1972", cat: "exam", art: "sky",
+    title: "Chiến thắng 'Điện Biên Phủ trên không'",
+    short: "12 ngày đêm cuối năm 1972, quân dân Hà Nội bắn rơi nhiều máy bay B-52 của Mỹ.",
+    tip: "Mẹo nhớ: 12 ngày đêm vào tháng 12 năm 1972 → buộc Mỹ phải kí Hiệp định Pa-ri!",
+    extra: "Câu thi hay hỏi: Chiến thắng Điện Biên Phủ trên không buộc Mỹ kí hiệp định nào? → Hiệp định Pa-ri!"
+  },
+  {
+    year: "Năm 1999", cat: "exam", art: "dove",
+    title: "Hà Nội — 'Thành phố vì hòa bình'",
+    short: "Tổ chức UNESCO trao tặng Thủ đô Hà Nội danh hiệu cao quý 'Thành phố vì hòa bình'.",
+    tip: "Mẹo nhớ: 1999 có BA SỐ 9 tròn đẹp — chim bồ câu trắng bay lên đón thiên niên kỉ mới!",
+    extra: "Hà Nội là thành phố đầu tiên ở khu vực châu Á – Thái Bình Dương nhận danh hiệu này."
+  },
+  {
+    year: "Tháng 7/2025", cat: "exam", art: "city",
+    title: "Bình Dương & Bà Rịa – Vũng Tàu sáp nhập vào TP.HCM",
+    short: "Hợp nhất 3 địa phương thành TP. Hồ Chí Minh mới với dân số hơn 14 triệu người.",
+    tip: "Mẹo nhớ: Tháng 7 năm 2025 (giữa năm 2025) — TP.HCM có thêm đồi núi, bờ biển và dầu khí!",
+    extra: "Tiếp giáp: Đồng Nai, Đồng Tháp, Lâm Đồng, Tây Ninh và Biển Đông."
+  }
+];
+
+function renderTimeline(filter = 'all') {
+  const list = document.getElementById('timelineList');
+  list.innerHTML = '';
+  MILESTONES.filter(m => filter === 'all' || m.cat === filter).forEach(m => {
+    const el = document.createElement('div');
+    el.className = `tl-card ${m.cat}`;
+    el.innerHTML = `
+      <span class="tl-dot"></span>
+      <div class="tl-top">
+        <div class="tl-art">${ARTS[m.art]}</div>
+        <div class="tl-meta">
+          <div class="tl-year-row">
+            <span class="year-badge">${m.year}</span>
+            ${m.cat === 'exam' ? '<span class="tag-exam">⭐ Có trong đề ôn</span>' : '<span class="tag-sgk">📚 Mở rộng SGK</span>'}
+          </div>
+          <div class="tl-title">${m.title}</div>
+          <p class="tl-short">${m.short}</p>
+        </div>
+      </div>
+      <div class="tl-tip"><span>🧠</span><div><strong>${m.tip}</strong></div></div>
+      <div class="tl-extra">📌 <strong>Ghi nhớ thêm:</strong> ${m.extra}</div>
+      <div class="tap-hint">Chạm để xem thêm ▾</div>
+    `;
+    el.addEventListener('click', () => {
+      el.classList.toggle('open');
+      el.querySelector('.tap-hint').textContent = el.classList.contains('open') ? 'Thu gọn ▴' : 'Chạm để xem thêm ▾';
+    });
+    list.appendChild(el);
+  });
+}
+
+document.querySelectorAll('.chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderTimeline(btn.dataset.filter);
+  });
+});
+
+// ========== FLASHCARDS ==========
+const FLASHCARDS = [
+  { tag:"Mốc đề ôn ⭐", ico:"🐉", q:"Vua Lý Thái Tổ dời đô từ Hoa Lư về Đại La (Thăng Long) vào năm nào?", a:"Năm 1010", tip:"Mười – Mười tròn trĩnh, Rồng bay lên!" },
+  { tag:"Mốc đề ôn ⭐", ico:"🇻🇳", q:"Bác Hồ đọc bản Tuyên ngôn Độc lập vào ngày tháng năm nào?", a:"Ngày 2 - 9 - 1945", tip:"Ngày Quốc khánh 2/9, năm 1945 khai sinh nước VNDCCH." },
+  { tag:"Mốc đề ôn ⭐", ico:"✈️", q:"Chiến thắng 'Điện Biên Phủ trên không' diễn ra năm nào và buộc Mỹ kí hiệp định gì?", a:"Tháng 12/1972 → Hiệp định Pa-ri", tip:"12 ngày đêm tháng 12 năm 1972!" },
+  { tag:"Mốc đề ôn ⭐", ico:"🕊️", q:"Năm 1999, UNESCO trao tặng Hà Nội danh hiệu gì?", a:"Thành phố vì hòa bình", tip:"1999 (ba số 9) — Thành phố vì hòa bình." },
+  { tag:"Mốc đề ôn ⭐", ico:"🏙️", q:"Tỉnh Bà Rịa – Vũng Tàu & Bình Dương sáp nhập vào TP.HCM khi nào?", a:"Tháng 7 năm 2025", tip:"Giữa năm 2025, dân số hơn 14 triệu người!" },
+  { tag:"Con số hay quên", ico:"🗻", q:"Đỉnh núi Phan-xi-păng (cao nhất nước ta) cao bao nhiêu mét?", a:"3147 m", tip:"Ba – Một – Bốn – Bảy (3147 m), thuộc dãy Hoàng Liên Sơn." },
+  { tag:"Con số hay quên", ico:"👨‍👩‍👧‍👦", q:"Dân số TP.HCM giữa năm 2025 (sau sáp nhập) là khoảng bao nhiêu?", a:"Hơn 14 triệu người", tip:"14 triệu người — đông nhất cả nước!" },
+  { tag:"Thăng Long - Hà Nội", ico:"🏛️", q:"Thăng Long Tứ Trấn gồm 4 ngôi đền nào?", a:"Bạch Mã, Voi Phục, Kim Liên, Quán Thánh", tip:"Đông Bạch Mã – Tây Voi Phục – Nam Kim Liên – Bắc Quán Thánh." },
+  { tag:"Thăng Long - Hà Nội", ico:"🐢", q:"Hồ Hoàn Kiếm trước đây còn có tên gọi là gì?", a:"Hồ Tả Vọng", tip:"Nhớ 'Tả Vọng' → trả gươm cho Rùa Vàng thành Hoàn Kiếm!" },
+  { tag:"Thăng Long - Hà Nội", ico:"🏷️", q:"Trước đây Hà Nội có 4 tên gọi nào?", a:"Thăng Long, Đông Đô, Đông Quan, Đông Kinh", tip:"1 Long + 3 Đông (Đô – Quan – Kinh)." },
+  { tag:"Địa lí vùng miền", ico:"🌾", q:"Thứ tự 4 công đoạn trồng lúa nước ở Đồng bằng Bắc Bộ?", a:"Làm đất → Cấy lúa → Chăm sóc → Thu hoạch", tip:"Mẹo 4 chữ: Đất – Cấy – Chăm – Thu!" },
+  { tag:"Địa lí vùng miền", ico:"🧭", q:"TP.HCM sau sáp nhập tiếp giáp với những tỉnh và vùng biển nào?", a:"Đồng Nai, Đồng Tháp, Lâm Đồng, Tây Ninh & Biển Đông", tip:"2 Đồng (Nai – Tháp), 1 Lâm, 1 Tây + Biển Đông." },
+  { tag:"Mốc SGK 4", ico:"🥁", q:"Nước Văn Lang (thời các Vua Hùng) ra đời khoảng thời gian nào?", a:"Khoảng 700 năm TCN", tip:"700 năm Trước Công nguyên, gắn với Đền Hùng (Phú Thọ)." },
+  { tag:"Mốc SGK 4", ico:"🐘", q:"Khởi nghĩa Hai Bà Trưng bùng nổ vào năm nào?", a:"Năm 40", tip:"Số siêu ngắn: năm 40!" },
+  { tag:"Mốc SGK 4", ico:"⚔️", q:"Ngô Quyền đánh tan quân Nam Hán trên sông Bạch Đằng năm nào?", a:"Năm 938", tip:"Chín Ba Tám — cọc Bạch Đằng kết thúc hơn 1000 năm Bắc thuộc!" },
+  { tag:"Mốc SGK 4", ico:"🏫", q:"Văn Miếu và Quốc Tử Giám được xây dựng vào những năm nào?", a:"1070 (Văn Miếu) & 1076 (Quốc Tử Giám)", tip:"Bảy mươi xây Miếu, bảy sáu mở Trường!" }
+];
+
+let fcQueue = FLASHCARDS.map((_, i) => i);
+let fcMasteredSet = new Set();
+
+function renderFlashcard() {
+  const card = document.getElementById('fcCard');
+  card.classList.remove('flipped');
+  const total = FLASHCARDS.length;
+  const done = fcMasteredSet.size;
+  document.getElementById('fcMastered').textContent = `Đã thuộc: ${done} / ${total} ⭐`;
+  document.getElementById('fcBar').style.width = `${Math.round(done/total*100)}%`;
+
+  if (fcQueue.length === 0) {
+    document.getElementById('fcCounter').textContent = 'Hoàn thành xuất sắc! 🎉';
+    document.getElementById('fcTag').textContent = 'Siêu trí nhớ';
+    document.getElementById('fcIcon').textContent = '🏆';
+    document.getElementById('fcQuestion').textContent = 'Bé đã thuộc hết 16 thẻ mốc thời gian & kiến thức rồi!';
+    document.getElementById('fcAnswer').textContent = '10 ĐIỂM! ⭐';
+    document.getElementById('fcTip').textContent = 'Bấm "Học lại tất cả thẻ" hoặc sang mục Trắc Nghiệm để thử sức nhé!';
+    return;
+  }
+  const idx = fcQueue[0];
+  const item = FLASHCARDS[idx];
+  document.getElementById('fcCounter').textContent = `Còn ${fcQueue.length} thẻ cần ôn`;
+  document.getElementById('fcTag').textContent = item.tag;
+  document.getElementById('fcIcon').textContent = item.ico;
+  document.getElementById('fcQuestion').textContent = item.q;
+  document.getElementById('fcAnswer').textContent = item.a;
+  document.getElementById('fcTip').textContent = '💡 ' + item.tip;
+}
+
+document.getElementById('fcStage').addEventListener('click', () => {
+  if (fcQueue.length === 0) return;
+  document.getElementById('fcCard').classList.toggle('flipped');
+  beep('flip');
+});
+document.getElementById('fcGotIt').addEventListener('click', () => {
+  if (fcQueue.length === 0) return;
+  const idx = fcQueue.shift();
+  fcMasteredSet.add(idx);
+  addStars(1);
+  beep('ok');
+  if (fcQueue.length === 0) { beep('win'); launchConfetti(); }
+  renderFlashcard();
+});
+document.getElementById('fcAgain').addEventListener('click', () => {
+  if (fcQueue.length === 0) return;
+  const idx = fcQueue.shift();
+  fcQueue.push(idx);
+  beep('flip');
+  renderFlashcard();
+});
+document.getElementById('fcReset').addEventListener('click', () => {
+  fcQueue = FLASHCARDS.map((_, i) => i);
+  fcMasteredSet.clear();
+  renderFlashcard();
+});
+
+// ========== QUIZ BANK (ALL 34 GOOGLE FORM QUESTIONS + 12 TIMELINE QUESTIONS) ==========
+const FORM_QUESTIONS = [
+  {
+    q: "Tỉnh Bà Rịa – Vũng Tàu được sáp nhập vào Thành phố Hồ Chí Minh thời gian nào?",
+    opts: ["Tháng 12 năm 2024", "Tháng 7 năm 2025", "Tháng 1 năm 2025", "Tháng 7 năm 2024"],
+    ans: [1],
+    exp: "Từ tháng 7 năm 2025 (1/7/2025), tỉnh Bình Dương và Bà Rịa – Vũng Tàu chính thức sáp nhập vào TP. Hồ Chí Minh."
+  },
+  {
+    q: "Thành phố Hồ Chí Minh tiếp giáp với những vùng, tỉnh, thành phố nào?",
+    opts: [
+      "Đồng Nai, Bình Thuận, Long An, Tây Ninh, Biển Đông.",
+      "Đồng Nai, Bình Phước, Lâm Đồng, Tây Ninh và Biển Đông.",
+      "Đồng Nai, Đồng Tháp, Lâm Đồng, Tây Ninh và Biển Đông.",
+      "Đồng Nai, Bình Thuận, Lâm Đồng, Tây Ninh, Biển Đông."
+    ],
+    ans: [2],
+    exp: "Mẹo nhớ: '2 Đồng (Đồng Nai, Đồng Tháp), 1 Lâm (Lâm Đồng), 1 Tây (Tây Ninh) và Biển Đông'."
+  },
+  {
+    q: "Tính đến giữa năm 2025, sau khi sáp nhập với Bình Dương và Bà Rịa – Vũng Tàu, dân số Thành phố Hồ Chí Minh là bao nhiêu người?",
+    opts: ["Hơn 15 triệu người", "Hơn 16 triệu người", "Hơn 14 triệu người", "Hơn 13 triệu người"],
+    ans: [2],
+    exp: "Sau sáp nhập, dân số TP. Hồ Chí Minh đạt hơn 14 triệu người."
+  },
+  {
+    q: "Thành phố Hồ Chí Minh có các dạng địa hình cơ bản nào sau đây?",
+    opts: [
+      "Đồi núi, đồng bằng và bờ biển",
+      "Đồi núi, bờ biển, cao nguyên",
+      "Đồi núi, đồng bằng, sa mạc",
+      "Đồi núi, bờ biển, các dãy núi cao"
+    ],
+    ans: [0],
+    exp: "TP.HCM có đủ 3 dạng địa hình cơ bản: đồi núi, đồng bằng và bờ biển."
+  },
+  {
+    q: "Hệ thống sông lớn nào sau đây KHÔNG chảy qua Thành phố Hồ Chí Minh?",
+    opts: ["sông Cửu Long", "sông Đồng Nai", "Sông Thị Vải", "Sông Sài Gòn"],
+    ans: [0],
+    exp: "Sông Sài Gòn, sông Đồng Nai, sông Thị Vải chảy qua TP.HCM; còn sông Cửu Long chảy ở vùng Đồng bằng Nam Bộ (miền Tây)."
+  },
+  {
+    q: "Chọn CÁC ý kiến đúng về Thành phố Hồ Chí Minh:",
+    multi: true,
+    opts: [
+      "Phương tiện chủ yếu để du khách trong và ngoài nước đến thành phố Hồ Chí Minh là đường bộ.",
+      "Khí hậu ở Thành Phố Hồ Chí Minh có hai mùa rõ rệt: mùa khô và mùa mưa.",
+      "Khoáng sản chủ yếu của Thành Phố Hồ Chí Minh là dầu mỏ và khí tự nhiên ở thềm lục địa.",
+      "Khai thác dầu khí là một trong những ngành công nghiệp mũi nhọn của thành phố Hồ Chí Minh."
+    ],
+    ans: [1, 2, 3],
+    exp: "Ý 1 sai vì du khách quốc tế và trong nước đến TP.HCM bằng nhiều phương tiện (đặc biệt là đường hàng không). 3 ý sau đều đúng!"
+  },
+  {
+    q: "Vùng Trung du và miền núi phía Bắc tiếp giáp với quốc gia nào?",
+    opts: ["Trung Quốc và Cam-pu-chia.", "Lào và Cam-pu-chia.", "Trung Quốc và Lào.", "Lào và Thái Lan."],
+    ans: [2],
+    exp: "Phía Bắc giáp Trung Quốc, phía Tây giáp Lào."
+  },
+  {
+    q: "Trung du và miền núi phía Bắc là vùng lãnh thổ nằm ở phía nào của nước ta?",
+    opts: ["Phía Đông", "Phía Tây", "Phía Bắc", "Phía Nam"],
+    ans: [2],
+    exp: "Ngay trong tên gọi đã có đáp án: nằm ở phía Bắc nước ta!"
+  },
+  {
+    q: "Đỉnh núi nào nằm ở vùng Trung du và miền núi phía Bắc cao nhất nước ta?",
+    opts: ["Phu Luông.", "Phan-xi-păng.", "Tây Côn Lĩnh.", "Mẫu Sơn."],
+    ans: [1],
+    exp: "Đỉnh Phan-xi-păng (thuộc dãy Hoàng Liên Sơn) cao nhất nước ta (3147 m), được mệnh danh là 'Nóc nhà Đông Dương'."
+  },
+  {
+    q: "Vùng Trung du và miền núi phía Bắc có địa hình nào chủ yếu?",
+    opts: ["đồng bằng", "trung du", "đồi núi", "cao nguyên"],
+    ans: [2],
+    exp: "Địa hình chủ yếu của vùng là đồi núi (có nhiều dãy núi cao, đồ sộ và vùng trung du với các đồi bát úp)."
+  },
+  {
+    q: "Điền vào chỗ chấm: “Khí hậu vùng Trung du và miền núi phía Bắc là khí hậu nhiệt đới ẩm gió mùa với …”",
+    opts: [
+      "mùa hè nóng nhất cả nước.",
+      "nền nhiệt nóng quanh năm.",
+      "mùa hè mát mẻ, mùa đông ấm áp.",
+      "mùa đông lạnh nhất cả nước."
+    ],
+    ans: [3],
+    exp: "Vì nằm ở phía Bắc và địa hình núi cao nên nơi đây có mùa đông lạnh nhất cả nước (có nơi có tuyết rơi, sương muối)."
+  },
+  {
+    q: "Con sông nào sau đây KHÔNG chảy qua vùng Trung du và miền núi phía Bắc?",
+    opts: ["sông Chảy.", "sông Đà.", "sông Đồng Nai.", "sông Hồng."],
+    ans: [2],
+    exp: "Sông Đồng Nai chảy ở miền Nam, không chảy qua vùng Trung du và miền núi phía Bắc."
+  },
+  {
+    q: "Khí hậu của vùng Trung du và miền núi phía Bắc chịu ảnh hưởng sâu sắc bởi yếu tố nào dưới đây?",
+    opts: ["hệ thống sông ngòi.", "độ cao địa hình.", "Biển Đông.", "hướng của địa hình."],
+    ans: [1],
+    exp: "Càng lên núi cao trời càng lạnh — khí hậu chịu ảnh hưởng sâu sắc bởi độ cao địa hình."
+  },
+  {
+    q: "Dãy núi nào cao và đồ sộ nhất nước ta?",
+    opts: ["dãy Trường Sơn.", "núi Tây Côn Lĩnh.", "đỉnh Phan-xi-păng.", "dãy Hoàng Liên Sơn."],
+    ans: [3],
+    exp: "Chú ý kẻo nhầm: Hoàng Liên Sơn là DÃY NÚI cao và đồ sộ nhất; còn Phan-xi-păng là ĐỈNH NÚI cao nhất!"
+  },
+  {
+    q: "Đỉnh Phan-xi-păng có độ cao bao nhiêu?",
+    opts: ["3443 m.", "2143 m.", "3140 m.", "3147 m."],
+    ans: [3],
+    exp: "Đỉnh Phan-xi-păng cao 3147 m (Mẹo nhớ: Ba – Một – Bốn – Bảy!)."
+  },
+  {
+    q: "Trung du và miền núi phía Bắc thường xảy ra những thiên tai nào?",
+    opts: [
+      "Hạn hán, mưa giông, lũ lụt, động đất.",
+      "Tuyết rơi, sóng thần, rét đậm, rét hại.",
+      "Lũ quét, lũ ống, bão cát, sương muối.",
+      "Lũ quét, sạt lở đất, sương muối, rét đậm, rét hại,…"
+    ],
+    ans: [3],
+    exp: "Do địa hình dốc và mùa đông lạnh nên thường có lũ quét, sạt lở đất, sương muối, rét đậm, rét hại."
+  },
+  {
+    q: "Chọn CÁC ý kiến ĐÚNG về vùng Trung du và miền núi phía Bắc:",
+    multi: true,
+    opts: [
+      "Vùng Trung du và miền núi phía Bắc là nơi giàu tài nguyên khoáng sản bậc nhất cả nước.",
+      "Vùng Trung du và miền núi phía Bắc có khí hậu nhiệt đới ẩm gió mùa với mùa đông lạnh nhất cả nước.",
+      "Vùng Trung du và miền núi phía Bắc là vùng duy nhất không giáp biển.",
+      "Vùng Trung du và miền núi phía Bắc tiếp giáp với hai quốc gia Lào và Cam-pu-chia.",
+      "Vùng Trung du và miền núi phía Bắc có nhiều sông lớn thuận lợi cho phát triển thủy điện."
+    ],
+    ans: [0, 1, 2, 4],
+    exp: "Chỉ có ý 'giáp Lào và Cam-pu-chia' là SAI (đúng là Trung Quốc và Lào). 4 ý còn lại đều ĐÚNG!"
+  },
+  {
+    q: "Vùng Trung du và miền núi phía Bắc có những con sông lớn nào chảy qua?",
+    opts: [
+      "sông Hồng, sông Lô, sông Đà, sông Mã, sông Chảy,...",
+      "sông Đà, sông Mã, sông Cửu Long, sông Chảy,...",
+      "sông Hậu, sông Mã, sông Đáy, sông Chảy,...",
+      "sông Mã, sông Tiền, sông Chảy, sông Đà,..."
+    ],
+    ans: [0],
+    exp: "Loại trừ các sông miền Nam (Cửu Long, Tiền, Hậu) → Đáp án đúng là sông Hồng, sông Lô, sông Đà, sông Mã, sông Chảy."
+  },
+  {
+    q: "Dân cư chủ yếu ở vùng Đồng bằng Bắc Bộ là dân tộc nào?",
+    opts: ["Kinh", "Thái", "Mông", "Chăm"],
+    ans: [0],
+    exp: "Dân tộc Kinh là dân cư chủ yếu ở vùng Đồng bằng Bắc Bộ."
+  },
+  {
+    q: "Đồng bằng Bắc Bộ là vùng trồng lúa lớn thứ mấy của nước ta?",
+    opts: ["Thứ ba", "Thứ hai", "Thứ nhất", "Thứ tư"],
+    ans: [1],
+    exp: "Đồng bằng Bắc Bộ là vùng trồng lúa lớn THỨ HAI cả nước (sau Đồng bằng Nam Bộ)."
+  },
+  {
+    q: "Hệ thống đê ở vùng Đồng bằng Bắc Bộ có vai trò gì?",
+    opts: [
+      "Ngăn lũ và giúp trồng lúa nhiều vụ trong năm.",
+      "Ngăn sạt lở ven sông.",
+      "Ngăn phù sa sông bồi đắp.",
+      "Là đường giao thông kết nối với các vùng khác."
+    ],
+    ans: [0],
+    exp: "Hệ thống đê giúp ngăn lũ lụt từ sông Hồng và giúp người dân trồng lúa nhiều vụ trong năm."
+  },
+  {
+    q: "Dòng nào dưới đây nêu đúng thứ tự các công đoạn trồng lúa nước?",
+    opts: [
+      "Làm đất, chăm sóc lúa, thu hoạch, cấy lúa.",
+      "Cấy lúa, làm đất, chăm sóc lúa, thu hoạch.",
+      "Làm đất, cấy lúa, chăm sóc, thu hoạch lúa.",
+      "Thu hoạch lúa, cấy lúa, làm đất, chăm sóc lúa."
+    ],
+    ans: [2],
+    exp: "Mẹo 4 chữ: Đất → Cấy → Chăm → Thu (Làm đất, cấy lúa, chăm sóc, thu hoạch lúa)."
+  },
+  {
+    q: "Điều kiện nào thuận lợi để phát triển trồng lúa nước ở Đồng bằng Bắc Bộ?",
+    opts: [
+      "Đất đai màu mỡ, nguồn nước dồi dào, người dân không có kinh nghiệm sản xuất.",
+      "Đất đai màu mỡ, nguồn nước dồi dào, người dân giàu kinh nghiệm sản xuất.",
+      "Đất đai khô cằn, người dân giàu kinh nghiệm sản xuất, nguồn nước dồi dào.",
+      "Nguồn nước dồi dào, người dân giàu kinh nghiệm sản xuất, đất đai ít màu mỡ."
+    ],
+    ans: [1],
+    exp: "3 điều kiện vàng: Đất màu mỡ + Nước dồi dào + Người dân giàu kinh nghiệm!"
+  },
+  {
+    q: "Chọn CÁC ý kiến ĐÚNG về vùng Đồng bằng Bắc Bộ:",
+    multi: true,
+    opts: [
+      "Dân cư ở vùng Đồng bằng Bắc Bộ tập trung đông đúc nhất nước ta.",
+      "Các sản phẩm thủ công truyền thống ở vùng Đồng bằng Bắc Bộ chuyên dùng để xuất khẩu.",
+      "Ngoài trồng lúa nước, vùng Đồng bằng Bắc Bộ còn trồng rau màu và cây ăn quả.",
+      "Làm gốm, đúc đồng, thêu ren, chạm bạc, làm nón, làm hương,… là nghề thủ công truyền thống ở vùng Đồng bằng Bắc Bộ."
+    ],
+    ans: [0, 2, 3],
+    exp: "Ý 2 sai vì sản phẩm thủ công phục vụ cả đời sống người dân trong nước, du lịch và xuất khẩu (không chỉ chuyên để xuất khẩu)."
+  },
+  {
+    q: "Năm 1010, vua Lý Thái Tổ dời đô về đâu?",
+    opts: ["Hoa Lư (Ninh Bình)", "Phú Thọ", "Huế", "Đại La (Hà Nội)"],
+    ans: [3],
+    exp: "Năm 1010, vua Lý Thái Tổ dời đô từ Hoa Lư ra thành Đại La (Hà Nội) và đổi tên thành Thăng Long."
+  },
+  {
+    q: "Thăng Long tứ trấn chỉ bốn ngôi đền thờ bốn vị thần là những đền nào?",
+    opts: [
+      "Bạch Mã, Lí Thái Tổ, Kim Liên, Quán Thánh.",
+      "Bạch Mã, Voi Phục, Kim Liên, Quán Thánh.",
+      "Kim Liên, Quán Thánh, Voi Phục, Hoàng Diệu.",
+      "Kim Liên, Quán Thánh, Lê Lợi, Voi Phục."
+    ],
+    ans: [1],
+    exp: "Đông: Bạch Mã • Tây: Voi Phục • Nam: Kim Liên • Bắc: Quán Thánh!"
+  },
+  {
+    q: "Hà Nội nằm ở vùng nào của nước ta?",
+    opts: ["Đồng bằng Bắc Bộ", "Vùng đồng bằng Nam Bộ", "Đồng bằng duyên hải miền Trung", "Vùng Trung du và miền núi phía Bắc"],
+    ans: [0],
+    exp: "Thủ đô Hà Nội nằm ở trung tâm vùng Đồng bằng Bắc Bộ."
+  },
+  {
+    q: "Hồ Hoàn Kiếm trước đây còn có tên gọi là hồ gì?",
+    opts: ["Hồ Tả Vọng", "Hồ Bảy Mẫu", "Hồ Mây", "Hồ Trúc Bạch"],
+    ans: [0],
+    exp: "Trước đây Hồ Hoàn Kiếm có tên là Hồ Tả Vọng."
+  },
+  {
+    q: "Trước đây, Hà Nội còn có tên gọi là gì?",
+    opts: [
+      "Đại Nam, Thăng Long, Đông Quan, Đông Đô.",
+      "Thăng Long, Đông Quan, Đông Đô, Đông Anh.",
+      "Thăng Long, Đông Đô, Đông Quan, Đông Kinh.",
+      "Đông Bắc, Đông Đô, Đông Kinh, Đông Quan."
+    ],
+    ans: [2],
+    exp: "Mẹo nhớ '1 Long + 3 Đông': Thăng Long, Đông Đô, Đông Quan, Đông Kinh."
+  },
+  {
+    q: "Ý nghĩa của tên gọi Thăng Long thời Lý là gì?",
+    opts: ["Thanh bình, thịnh vượng.", "Rồng phượng về chầu.", "Trường tồn yên vui.", "Rồng bay lên."],
+    ans: [3],
+    exp: "Thăng = bay lên, Long = rồng → Thăng Long nghĩa là Rồng bay lên!"
+  },
+  {
+    q: "Vị vua nào đã đổi tên Đại La thành Thăng Long?",
+    opts: ["Lý Nhân Tông", "Lý Huệ Tông", "Lý Thái Tổ", "Lý Thánh Tông"],
+    ans: [2],
+    exp: "Vua Lý Thái Tổ (Lý Công Uẩn) dời đô năm 1010 và đổi tên Đại La thành Thăng Long."
+  },
+  {
+    q: "Chiến thắng Điện Biên Phủ trên không buộc Mỹ phải kí hiệp định nào?",
+    opts: ["Hiệp định Pa-tơ-nốt", "Hiệp định Giơ-ne-vơ", "Hiệp định Hác-măng", "Hiệp định Pa-ri"],
+    ans: [3],
+    exp: "Chiến thắng 12 ngày đêm 'Điện Biên Phủ trên không' (12/1972) buộc Mỹ phải kí Hiệp định Pa-ri (1973)."
+  },
+  {
+    q: "Năm 1999, Hà Nội được UNESCO trao tặng danh hiệu gì?",
+    opts: ["Thành phố hạnh phúc", "Thành phố lịch sử", "Thành phố yên bình", "Thành phố vì hòa bình"],
+    ans: [3],
+    exp: "Năm 1999, UNESCO trao tặng Hà Nội danh hiệu 'Thành phố vì hòa bình'."
+  },
+  {
+    q: "Chọn CÁC ý kiến ĐÚNG về Thăng Long – Hà Nội:",
+    multi: true,
+    opts: [
+      "Thăng Long là vùng đất thấp trũng, ngập lụt tối tăm, muôn vật tươi tốt phồn thịnh.",
+      "Thăng Long Hà Nội là mảnh đất ngàn năm văn hiến, là “trái tim” của đất nước.",
+      "Ngày 2-9-1945, Bác Hồ đọc bản Tuyên ngôn độc lập khai sinh ra nước Việt Nam Dân chủ Cộng hòa.",
+      "Thăng Long là vùng đất rộng, bằng phẳng, không ngập lụt, muôn vật phong phú tốt tươi."
+    ],
+    ans: [1, 2, 3],
+    exp: "Ý 1 sai vì nói 'thấp trũng, ngập lụt tối tăm' (ngược với Chiếu dời đô). 3 ý sau đều ĐÚNG!"
+  }
+];
+
+const DATE_QUESTIONS = [
+  {
+    q: "Vua Lý Thái Tổ dời đô từ Hoa Lư ra Đại La và đổi tên thành Thăng Long vào năm nào?",
+    opts: ["Năm 938", "Năm 1010", "Năm 1070", "Năm 1945"],
+    ans: [1],
+    exp: "Mẹo: 1010 (Mười – Mười tròn trĩnh) → Rồng bay lên (Thăng Long)!"
+  },
+  {
+    q: "Tỉnh Bà Rịa – Vũng Tàu và Bình Dương sáp nhập vào TP. Hồ Chí Minh vào thời gian nào?",
+    opts: ["Tháng 1 năm 2025", "Tháng 7 năm 2024", "Tháng 7 năm 2025", "Tháng 12 năm 2024"],
+    ans: [2],
+    exp: "Tháng 7 năm 2025 (giữa năm 2025), tạo thành TP.HCM mới hơn 14 triệu dân."
+  },
+  {
+    q: "Ngày 2-9-1945 gắn với sự kiện lịch sử trọng đại nào tại Hà Nội?",
+    opts: [
+      "Vua Lý Thái Tổ viết Chiếu dời đô.",
+      "Bác Hồ đọc bản Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa.",
+      "Chiến thắng Điện Biên Phủ trên không.",
+      "UNESCO trao danh hiệu Thành phố vì hòa bình."
+    ],
+    ans: [1],
+    exp: "Ngày 2/9/1945 là ngày Quốc khánh — Bác Hồ đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình."
+  },
+  {
+    q: "Hà Nội được UNESCO trao tặng danh hiệu 'Thành phố vì hòa bình' vào năm nào?",
+    opts: ["Năm 1972", "Năm 1990", "Năm 1999", "Năm 2010"],
+    ans: [2],
+    exp: "Mẹo: 1999 — ba số 9 tròn đẹp, Thành phố vì hòa bình!"
+  },
+  {
+    q: "Trận 'Điện Biên Phủ trên không' (12 ngày đêm) diễn ra vào thời gian nào?",
+    opts: ["Tháng 12 năm 1972", "Tháng 9 năm 1945", "Tháng 5 năm 1954", "Tháng 7 năm 2025"],
+    ans: [0],
+    exp: "12 ngày đêm vào tháng 12 năm 1972 → buộc Mỹ phải kí Hiệp định Pa-ri!"
+  },
+  {
+    q: "Nước Văn Lang (nhà nước đầu tiên của các Vua Hùng) ra đời khoảng thời gian nào?",
+    opts: ["Khoảng 700 năm TCN", "Năm 40", "Năm 938", "Năm 1010"],
+    ans: [0],
+    exp: "Khoảng 700 năm Trước Công nguyên, nước Văn Lang ra đời, đóng đô ở Phong Châu (Phú Thọ)."
+  },
+  {
+    q: "Ngô Quyền đánh tan quân Nam Hán trên sông Bạch Đằng, kết thúc hơn 1000 năm Bắc thuộc vào năm nào?",
+    opts: ["Năm 40", "Năm 938", "Năm 968", "Năm 1010"],
+    ans: [1],
+    exp: "Mẹo: 938 — 'Chín Ba Tám, cọc Bạch Đằng cắm xuống!'"
+  },
+  {
+    q: "Năm 1076 gắn với sự kiện giáo dục quan trọng nào ở kinh đô Thăng Long?",
+    opts: [
+      "Khởi nghĩa Hai Bà Trưng.",
+      "Thành lập Quốc Tử Giám — trường đại học đầu tiên của nước ta.",
+      "Đinh Bộ Lĩnh dẹp loạn 12 sứ quân.",
+      "Giải phóng Thủ đô Hà Nội."
+    ],
+    ans: [1],
+    exp: "Mẹo: 'Bảy mươi (1070) xây Miếu, bảy sáu (1076) mở Trường (Quốc Tử Giám)'!"
+  },
+  {
+    q: "Khởi nghĩa Hai Bà Trưng đánh đuổi quân Đông Hán bùng nổ vào năm nào?",
+    opts: ["Năm 40", "Năm 938", "Năm 968", "Năm 1070"],
+    ans: [0],
+    exp: "Mốc ngắn nhất trong bảng: Năm 40!"
+  },
+  {
+    q: "Đinh Bộ Lĩnh dẹp loạn 12 sứ quân, thống nhất đất nước, lập nước Đại Cồ Việt vào năm nào?",
+    opts: ["Năm 938", "Năm 968", "Năm 1010", "Năm 1076"],
+    ans: [1],
+    exp: "Sau chiến thắng Bạch Đằng (938) đúng 30 năm là năm 968!"
+  },
+  {
+    q: "Năm 1954 gắn với sự kiện lịch sử nào của Thủ đô Hà Nội?",
+    opts: [
+      "Dời đô về Thăng Long.",
+      "Giải phóng Thủ đô Hà Nội (10/10/1954) sau chiến thắng Điện Biên Phủ.",
+      "Bắn rơi B-52 trong Điện Biên Phủ trên không.",
+      "Nhận danh hiệu Thành phố vì hòa bình."
+    ],
+    ans: [1],
+    exp: "Mẹo: 1945 (Độc lập) → đảo số cuối thành 1954 (Thắng Điện Biên Phủ & Giải phóng Thủ đô 10/10)!"
+  },
+  {
+    q: "Thứ tự thời gian nào sau đây ĐÚNG từ xưa đến nay?",
+    opts: [
+      "1010 (Dời đô) → 1945 (Tuyên ngôn Độc lập) → 1972 (ĐBP trên không) → 1999 (TP vì hòa bình)",
+      "1945 → 1010 → 1999 → 1972",
+      "1010 → 1972 → 1945 → 1999",
+      "1999 → 1972 → 1945 → 1010"
+    ],
+    ans: [0],
+    exp: "Chuẩn xác: 1010 → 1945 → 1972 → 1999 (và tiếp theo là 7/2025 sáp nhập TP.HCM)!"
+  }
+];
+
+let quizList = [];
+let quizIdx = 0;
+let quizCorrect = 0;
+let quizWrongList = [];
+let selectedSet = new Set();
+let answered = false;
+
+function startQuiz(mode, customList = null) {
+  if (customList) {
+    quizList = customList;
+  } else if (mode === 'dates') {
+    quizList = [...DATE_QUESTIONS];
+  } else if (mode === 'form') {
+    quizList = [...FORM_QUESTIONS];
+  } else {
+    const all = [...FORM_QUESTIONS, ...DATE_QUESTIONS];
+    quizList = all.sort(() => Math.random() - 0.5).slice(0, 10);
+  }
+  quizIdx = 0;
+  quizCorrect = 0;
+  quizWrongList = [];
+  document.getElementById('quizMenu').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'none';
+  document.getElementById('quizPlay').style.display = 'block';
+  renderQuestion();
+}
+
+function backToQuizMenu() {
+  document.getElementById('quizMenu').style.display = 'block';
+  document.getElementById('quizPlay').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'none';
+}
+
+function renderQuestion() {
+  answered = false;
+  selectedSet.clear();
+  const item = quizList[quizIdx];
+  const letters = ['A','B','C','D','E'];
+  document.getElementById('qStep').textContent = `Câu ${quizIdx + 1} / ${quizList.length}`;
+  document.getElementById('qScore').textContent = `Đúng: ${quizCorrect}`;
+  document.getElementById('qBar').style.width = `${Math.round(quizIdx / quizList.length * 100)}%`;
+  document.getElementById('qText').textContent = item.q;
+  document.getElementById('qMultiHint').style.display = item.multi ? 'inline-block' : 'none';
+
+  const optList = document.getElementById('optList');
+  optList.innerHTML = '';
+  item.opts.forEach((txt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.innerHTML = `<span class="opt-k">${item.multi ? '☐' : letters[i]}</span><span>${txt}</span>`;
+    btn.addEventListener('click', () => onSelectOption(i, btn));
+    optList.appendChild(btn);
+  });
+
+  const exp = document.getElementById('explainBox');
+  exp.className = 'explain-box';
+  exp.innerHTML = '';
+  document.getElementById('qNextBtn').style.display = 'none';
+
+  const cw = document.getElementById('qCheckWrap');
+  cw.innerHTML = '';
+  if (item.multi) {
+    const chk = document.createElement('button');
+    chk.className = 'btn btn-green';
+    chk.textContent = '✔️ Kiểm tra đáp án';
+    chk.onclick = () => gradeQuestion();
+    cw.appendChild(chk);
+  }
+}
+
+function onSelectOption(i, btn) {
+  if (answered) return;
+  const item = quizList[quizIdx];
+  if (item.multi) {
+    if (selectedSet.has(i)) {
+      selectedSet.delete(i);
+      btn.classList.remove('selected');
+      btn.querySelector('.opt-k').textContent = '☐';
+    } else {
+      selectedSet.add(i);
+      btn.classList.add('selected');
+      btn.querySelector('.opt-k').textContent = '☑';
+    }
+    beep('flip');
+  } else {
+    selectedSet.clear();
+    selectedSet.add(i);
+    gradeQuestion();
+  }
+}
+
+function gradeQuestion() {
+  if (answered) return;
+  const item = quizList[quizIdx];
+  if (selectedSet.size === 0) return;
+  answered = true;
+  document.getElementById('qCheckWrap').innerHTML = '';
+
+  const ansSet = new Set(item.ans);
+  const isOk = selectedSet.size === ansSet.size && [...selectedSet].every(x => ansSet.has(x));
+
+  const btns = document.querySelectorAll('#optList .opt-btn');
+  btns.forEach((b, i) => {
+    b.classList.remove('selected');
+    if (ansSet.has(i)) {
+      b.classList.add('correct');
+      b.querySelector('.opt-k').textContent = '✓';
+    } else if (selectedSet.has(i)) {
+      b.classList.add('wrong');
+      b.querySelector('.opt-k').textContent = '✕';
+    }
+  });
+
+  const exp = document.getElementById('explainBox');
+  if (isOk) {
+    quizCorrect++;
+    addStars(2);
+    beep('ok');
+    exp.className = 'explain-box show ok';
+    exp.innerHTML = `<strong>🎉 Chính xác! (+2 ⭐)</strong><br>${item.exp}`;
+  } else {
+    quizWrongList.push(item);
+    beep('no');
+    exp.className = 'explain-box show no';
+    exp.innerHTML = `<strong>💡 Chưa đúng rồi, xem mẹo nhớ nhé:</strong><br>${item.exp}`;
+  }
+
+  document.getElementById('qScore').textContent = `Đúng: ${quizCorrect}`;
+  const nxt = document.getElementById('qNextBtn');
+  nxt.style.display = 'inline-flex';
+  nxt.textContent = quizIdx + 1 < quizList.length ? 'Câu tiếp theo →' : 'Xem kết quả 🏆';
+}
+
+function nextQuestion() {
+  quizIdx++;
+  if (quizIdx < quizList.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById('quizPlay').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'block';
+  const total = quizList.length;
+  const pct = Math.round(quizCorrect / total * 100);
+  document.getElementById('resScore').textContent = `${quizCorrect} / ${total}`;
+  if (pct >= 85) {
+    document.getElementById('resEmoji').textContent = '🏆';
+    document.getElementById('resTitle').textContent = 'Siêu đỉnh luôn bé ơi!';
+    document.getElementById('resSub').textContent = `Bé đạt ${pct}% — sẵn sàng đạt 10 điểm thi cuối kì 1 rồi!`;
+    beep('win');
+    launchConfetti();
+  } else if (pct >= 60) {
+    document.getElementById('resEmoji').textContent = '🌟';
+    document.getElementById('resTitle').textContent = 'Làm tốt lắm!';
+    document.getElementById('resSub').textContent = `Bé đạt ${pct}%. Ôn lại mấy câu sai là thuộc làu ngay!`;
+    beep('ok');
+  } else {
+    document.getElementById('resEmoji').textContent = '💪';
+    document.getElementById('resTitle').textContent = 'Cố lên nhé, bé sắp nhớ rồi!';
+    document.getElementById('resSub').textContent = `Bé đạt ${pct}%. Mình xem lại mục Mốc Thời Gian hoặc Lật Thẻ rồi thử lại nha!`;
+  }
+
+  const retryBtn = document.getElementById('resRetryWrong');
+  if (quizWrongList.length > 0) {
+    retryBtn.style.display = 'inline-flex';
+    retryBtn.textContent = `🔁 Làm lại ${quizWrongList.length} câu vừa sai`;
+    retryBtn.onclick = () => startQuiz('retry', [...quizWrongList]);
+  } else {
+    retryBtn.style.display = 'none';
+  }
+}
+
+// ========== TABS ==========
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+// Init
+renderTimeline('all');
+renderFlashcard();
+</script>
+</body>
+</html>
